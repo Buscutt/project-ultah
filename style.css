@@ -1,0 +1,278 @@
+/* Tampilan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    /* INI YANG MEMASANG WALLPAPER, pastikan ada file 'wallpaper.jpg' */
+    background-image: url('wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Mengatur Layar (Screen) */
+.screen {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.screen.active {
+    display: flex;
+}
+
+/* Layar Login */
+.login-box {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    color: white;
+}
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    margin-bottom: 15px;
+}
+.login-box h2 {
+    margin-bottom: 15px;
+}
+.login-box input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+.login-box button {
+    padding: 10px 20px;
+    border: none;
+    background: #0078d7;
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* Tampilan Desktop */
+#desktop-screen {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.desktop-icons {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.icon {
+    cursor: pointer;
+    text-align: center;
+    /* INI YANG MEMBUAT TEKS IKON JADI PUTIH */
+    color: white;
+    text-shadow: 1px 1px 3px black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+}
+.icon img {
+    width: 60px;
+    margin-bottom: 5px;
+}
+
+/* Tombol Power Off */
+#start-menu {
+    /* INI YANG MEMINDAHKAN TOMBOL POWER OFF KE BAWAH */
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+#shutdown-btn {
+    padding: 10px 15px;
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Jendela Aplikasi (Modal) */
+.window {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    height: 70%;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    z-index: 10;
+    flex-direction: column;
+}
+.window.active {
+    display: flex;
+}
+.window-header {
+    background: #0078d4;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+.close-btn {
+    background: red;
+    border: none;
+    color: white;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+.window-content {
+    padding: 15px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+.hidden {
+    display: none;
+}
+
+/* Konten Aplikasi Message */
+#envelope {
+    text-align: center;
+    cursor: pointer;
+}
+.envelope-icon {
+    font-size: 100px;
+}
+
+/* Konten Aplikasi Spotify */
+.spotify-content ul {
+    list-style: none;
+}
+.spotify-content li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Konten Aplikasi Gallery (Swiper) */
+.swiper-container {
+    width: 100%;
+    height: 100%;
+}
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.swiper-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Konten Aplikasi Paint */
+.paint-content {
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+}
+#paint-canvas {
+    border: 1px solid black;
+    touch-action: none; /* Mencegah scroll saat menggambar di mobile */
+    flex-grow: 1;
+    background: white;
+}
+.paint-tools {
+    display: flex;
+    gap: 10px;
+    padding-top: 5px;
+}
+
+/* Layar Shutdown */
+#shutdown-screen, #final-message-screen {
+    background: black;
+    color: white;
+    text-align: center;
+}
+#final-message {
+    font-size: 2.5em;
+    padding: 20px;
+}
+
+/* === Penyesuaian Tampilan Spotify === */
+.spotify-content {
+    /* Lapisan warna hitam dengan opasitas 50% di atas gambar latar */
+    background: linear-gradient(rgba(18, 18, 18, 0.5), rgba(18, 18, 18, 0.5)), url('spotify-bg.jpg');
+    background-size: cover;     /* Membuat gambar mengisi area tanpa gepeng */
+    background-position: center; /* Posisi gambar di tengah */
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    position: relative; /* Diperlukan agar konten tetap di atas background */
+}
+
+
+.spotify-album-art {
+    width: 60%;
+    max-width: 180px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.spotify-song-info h4 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.spotify-song-info p {
+    color: #b3b3b3; /* Warna abu-abu khas Spotify */
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.spotify-playlist-title {
+    text-align: left;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.spotify-content ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.spotify-content li {
+    padding: 12px 5px;
+    border-bottom: 1px solid #282828; /* Garis pemisah gelap */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 14px;
+}
+
+.spotify-content li:hover {
+    background-color: #282828; /* Efek hover saat disentuh */
+}

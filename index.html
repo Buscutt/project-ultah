@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <div class="login-box">
+            <img src="profile-pic.jpg" class="profile-pic">
+            <h2 id="login-name-display">Naurahh</h2>
+            <input type="password" id="password-input" placeholder="....">
+            <button id="login-button">Login</button>
+        </div>
+    </div>
+
+    <div id="desktop-screen" class="screen">
+        <div class="desktop-icons">
+            <div class="icon" data-window="message-window">
+                <img src="icon-message.png">
+                <span>Message</span>
+            </div>
+            <div class="icon" data-window="spotify-window">
+                <img src="icon-spotify.png">
+                <span>Spotify</span>
+            </div>
+            <div class="icon" data-window="gallery-window">
+                <img src="icon-gallery.png">
+                <span>Gallery</span>
+            </div>
+             <div class="icon" data-window="paint-window">
+                <img src="icon-paint.png">
+                <span>Paint</span>
+            </div>
+        </div>
+        <div id="start-menu">
+            <button id="shutdown-btn">Power Off</button>
+        </div>
+    </div>
+
+    <div id="message-window" class="window">
+        <div class="window-header">Message <button class="close-btn" data-window="message-window">X</button></div>
+        <div class="window-content" id="message-content">
+            <div id="envelope">
+                <p>Klik untuk membuka surat!</p>
+                <div class="envelope-icon">💌</div>
+            </div>
+            <div id="letter" class="hidden">
+                <h3>Happy Birthday! 🎉</h3>
+                <p>I wish you nothing but more years. I'll always pray to God to continue blessing you with bigger and bigger things in your life cause you deserve that...</p>
+                <p>Dengan penuh cinta dan doa terbaik,</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="spotify-window" class="window">
+    <div class="window-header">Spotify <button class="close-btn" data-window="spotify-window">X</button></div>
+    <div class="window-content spotify-content">
+        <img src="coverlagu.png" alt="Album Art" class="spotify-album-art">
+        
+        <div class="spotify-song-info">
+            <h4>Tetaplah Bersamaku</h4>
+            <p>-</p>
+        </div>
+        
+        <h5 class="spotify-playlist-title">Birthday Playlist</h5>
+        <ul>
+            <li>Reality Club - Telenovia</li>
+            <li>Sore - Karolina</li>
+            <li>Player - Baby Come Back</li>
+            <li>Maliq & D'Essentials - Penasaran</li>
+            <li>Hivi! - Curi-Curi</li>
+        </ul>
+    </div>
+</div>
+
+
+    <div id="gallery-window" class="window">
+        <div class="window-header">Photo Gallery <button class="close-btn" data-window="gallery-window">X</button></div>
+        <div class="window-content">
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="foto1.jpg"></div>
+                    <div class="swiper-slide"><img src="foto2.jpg"></div>
+                    <div class="swiper-slide"><img src="profile-pic.jpg"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="paint-window" class="window">
+        <div class="window-header">Paint <button class="close-btn" data-window="paint-window">X</button></div>
+        <div class="window-content paint-content">
+            <canvas id="paint-canvas"></canvas>
+            <div class="paint-tools">
+                <input type="color" id="color-picker">
+                <button id="clear-canvas">Clear</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="shutdown-screen" class="screen">
+        <h2>Shutting down...</h2>
+    </div>
+    <div id="final-message-screen" class="screen">
+        <h1 id="final-message"></h1>
+    </div>
+
+    <audio id="background-music" src="song.mp3" loop></audio>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
